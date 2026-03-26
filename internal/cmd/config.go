@@ -252,17 +252,19 @@ func (config *Config) AllowedRequiredDir() string {
 	return filepath.Join(config.DataDir, "allowed-required")
 }
 
-// LoadedRC returns a RC file if any has been loaded
-func (config *Config) LoadedRC() *RC {
+// LoadedRC returns a RC file if any has been loaded, as well as whether we're able to
+// read the currently loaded file.
+func (config *Config) LoadedRC() (*RC, bool) {
 	if config.Env[DIRENV_FILE] == "" {
 		logDebug("RCFile is blank - loadedRC is nil")
-		return nil
+		return nil, true
 	}
 	rcPath := config.Env[DIRENV_FILE]
 
 	timesString := config.Env[DIRENV_WATCHES]
 
-	return RCFromEnv(rcPath, timesString, config)
+	rc := RCFromEnv(rcPath, timesString, config)
+	return rc, rc != nil
 }
 
 // EnvFromRC loads an RC from a specified path and returns the new environment

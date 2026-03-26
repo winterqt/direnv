@@ -44,10 +44,10 @@ func exportCommand(currentEnv Env, args []string, config *Config) (err error) {
 	}
 
 	logDebug("loading RCs")
-	loadedRC := config.LoadedRC()
+	loadedRC, loadSuccessful := config.LoadedRC()
 	toLoad := findEnvUp(config.WorkDir, config.LoadDotenv)
 
-	if loadedRC == nil && toLoad == "" {
+	if loadedRC == nil && loadSuccessful && toLoad == "" {
 		return
 	}
 

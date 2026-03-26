@@ -13,7 +13,7 @@ var CmdStatus = &Cmd{
 	Args: []string{"[--json]"},
 	Action: actionWithConfig(func(_ Env, args []string, config *Config) error {
 		if len(args) > 1 && (args[1] == "-json" || args[1] == "--json") {
-			loadedRC := config.LoadedRC()
+			loadedRC, _ := config.LoadedRC()
 			foundRC, err := config.FindRC()
 			if err != nil {
 				return err
@@ -57,7 +57,7 @@ var CmdStatus = &Cmd{
 			fmt.Println("whitelist.prefix", config.WhitelistPrefix)
 			fmt.Println("whitelist.exact", config.WhitelistExact)
 
-			loadedRC := config.LoadedRC()
+			loadedRC, _ := config.LoadedRC()
 			foundRC, err := config.FindRC()
 			if err != nil {
 				return err
